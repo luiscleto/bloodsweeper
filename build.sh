@@ -8,14 +8,14 @@ set -e
 cd "$(dirname "$0")"
 command -v wasm-ld >/dev/null || { echo "build.sh: wasm-ld is missing; install lld" >&2; exit 1; }
 # Clang 23.1.0 to 23.1.6 can compile loops wrongly at -O3 when it vectorizes them, so it is told not to.
-# Blood's warning about it stays.
+# Blood's warning about it stays. This only works with --lto full: with thin, the linker vectorizes them again.
 cc=$(mktemp -d); trap 'rm -r "$cc"' EXIT
 printf '#!/bin/sh\nexec "%s" -fno-vectorize "$@"\n' "$(command -v "${BLOOD_CC:-clang}")" > "$cc/clang"
 chmod +x "$cc/clang"; export BLOOD_CC="$cc/clang"
 blood check
 mkdir -p docs/blood
-blood build app --cdylib --target wasm32-unknown-unknown -o docs/blood/surface.wasm
-blood build gore --cdylib --opt 3 --target wasm32-unknown-unknown -o docs/gore/gore.wasm
+blood build app --cdylib --lto full --target wasm32-unknown-unknown -o docs/blood/surface.wasm
+blood build gore --cdylib --opt 3 --lto full --target wasm32-unknown-unknown -o docs/gore/gore.wasm
 # Where Blood keeps a locked package.
 kept() { blood pkg info "$1" | sed -n 's/^ *cached: //p'; }
 js=$(kept ui.web)/js
