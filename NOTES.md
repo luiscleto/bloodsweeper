@@ -34,7 +34,7 @@
   working adapter was available to test it.
 - A screen reader hears the cell under the keyboard cursor, not the whole board.
 
-## Blood 0.0.26, what to know
+## Blood 0.0.28, what to know
 
 - The `ui` package is locked to the compiler's version. After installing a new one, run `blood pkg update`,
   then `./build.sh`, and see whether `tools/host.patch` still applies.
