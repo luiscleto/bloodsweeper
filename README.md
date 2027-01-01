@@ -50,7 +50,7 @@ That is strong evidence, not a proof for all boards.
 
 ## Building
 
-Needs Blood 0.0.28, `wasm-ld` (package `lld`) and `patch`.
+Needs Blood 0.0.30, `wasm-ld` (package `lld`) and `patch`.
 
 ```sh
 ./check.sh   # types, lint, laws, app logic, the show
@@ -58,7 +58,7 @@ Needs Blood 0.0.28, `wasm-ld` (package `lld`) and `patch`.
 python3 -m http.server -d docs
 ```
 
-`NOTES.md` has the decisions, the limits, and what to know about Blood 0.0.28.
+`NOTES.md` has the decisions, the limits, and what to know about Blood 0.0.30.
 
 ## License
 

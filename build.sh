@@ -1,5 +1,5 @@
 #!/bin/sh
-# Builds the page in docs/. Needs blood 0.0.28, wasm-ld (package lld) and patch.
+# Builds the page in docs/. Needs blood 0.0.30, wasm-ld (package lld) and patch.
 # docs/index.html, docs/boot.js, docs/gore/*.js, docs/icon.svg and docs/fonts/ are written by hand; this makes the rest:
 #   docs/blood/surface.wasm  the game, compiled from game/, play/ and app/
 #   docs/gore/gore.wasm      the show around it, compiled from gore/
